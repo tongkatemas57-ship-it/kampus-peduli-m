@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal transparansi donasi dan kas baksos kampus.">
+  <title>Kampus Peduli — Kas Baksos</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Kampus Peduli">
+      <span class="brandmark" aria-hidden="true">KP</span>
+      <span>Kampus<span class="brand-accent">Peduli</span><small>Kas baksos kampus</small></span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <button class="nav-item active" data-view="dashboard"><span aria-hidden="true">▦</span> Ringkasan</button>
+      <button class="nav-item" data-view="donations"><span aria-hidden="true">↙</span> Donasi masuk</button>
+      <button class="nav-item" data-view="expenses"><span aria-hidden="true">↗</span> Pengeluaran</button>
+    </nav>
+    <div class="side-bottom"><span class="dot" id="health-dot"></span><span id="health-text">Menghubungkan...</span><small>Kelompok M · Cloud Computing</small></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><p class="eyebrow">PENGELOLAAN DANA SOSIAL</p><h1 id="page-title">Ringkasan kas</h1><p id="page-description">Pantau donasi, penyaluran, dan saldo bantuan secara transparan.</p></div>
+      <div class="top-actions"><button class="secondary" id="refresh">↻ Segarkan</button><button class="primary" data-create="donations">＋ Donasi</button></div>
+    </header>
+    <div id="alert" class="alert" role="status" aria-live="polite" hidden></div>
+    <section id="metrics" class="metrics" aria-label="Ringkasan saldo">
+      <article class="metric"><span class="metric-label"><span class="metric-icon incoming">↙</span>Total donasi</span><strong id="donated">—</strong><span id="donation-count" class="metric-note">Memuat transaksi...</span></article>
+      <article class="metric"><span class="metric-label"><span class="metric-icon outgoing">↗</span>Total pengeluaran</span><strong id="spent">—</strong><span id="expense-count" class="metric-note">Memuat transaksi...</span></article>
+      <article class="metric balance"><span class="metric-label"><span class="metric-icon">◉</span>Saldo tersedia</span><strong id="balance">—</strong><span class="metric-note">Donasi dikurangi pengeluaran</span></article>
+    </section>
+    <section id="funds-section" class="panel">
+      <div class="panel-heading"><div><h2>Pos dana bantuan</h2><p>Saldo terpisah untuk setiap tujuan penyaluran.</p></div><button class="secondary" data-create="expenses">＋ Pengeluaran</button></div>
+      <div id="funds" class="funds"><p>Memuat pos dana...</p></div>
+    </section>
+    <section class="panel" id="transactions">
+      <div class="panel-heading table-heading"><div><h2 id="table-title">Riwayat transaksi</h2><p id="table-subtitle">Catatan donasi dan bantuan terbaru.</p></div><div class="table-actions"><label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Cari transaksi..." aria-label="Cari transaksi"></label><select id="fund-filter" aria-label="Filter pos dana"><option value="">Semua pos</option></select><button class="primary" id="add-transaction">＋ Tambah</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Nama / tujuan</th><th>Pos dana</th><th>Jenis</th><th class="amount-cell">Nominal</th><th class="action-cell">Aksi</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Memuat transaksi...</td></tr></tbody></table></div>
+      <footer id="table-footer" class="table-footer">—</footer>
+    </section>
+    <footer class="main-footer"><span>Portal pencatatan akademik · Tidak memproses pembayaran.</span><span>Backend: <code id="replica">—</code></span></footer>
+  </main>
+  <dialog id="editor">
+    <form id="transaction-form">
+      <div class="dialog-head"><div><p class="eyebrow">TRANSAKSI KAS</p><h2 id="dialog-title">Tambah donasi</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Tutup">×</button></div>
+      <p id="dialog-info" class="muted"></p>
+      <label><span id="name-label">Nama donatur</span><input id="name" required maxlength="120" placeholder="Nama donatur"></label>
+      <label>Pos dana<select id="fund" required></select></label>
+      <p id="fund-balance" class="hint"></p>
+      <div class="form-grid"><label>Nominal (Rp)<input id="amount" type="number" min="1" max="1000000000000" step="1" required placeholder="50000"></label><label>Tanggal<input id="date" type="date" required></label></div>
+      <label>Catatan (opsional)<textarea id="note" maxlength="500" rows="3" placeholder="Tambahkan keterangan singkat"></textarea></label>
+      <div id="form-error" class="alert error" hidden role="alert"></div>
+      <div class="dialog-actions"><button type="button" id="cancel" class="secondary">Batal</button><button type="submit" class="primary" id="save">Simpan transaksi</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmation"><div class="dialog-head"><h2>Hapus transaksi?</h2><button id="close-confirm" class="icon-button" aria-label="Tutup">×</button></div><p id="delete-message" class="muted"></p><div id="delete-error" hidden class="alert error" role="alert"></div><div class="dialog-actions"><button class="secondary" id="cancel-delete">Batal</button><button class="danger" id="delete-button">Hapus transaksi</button></div></dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

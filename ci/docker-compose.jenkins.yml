@@ -1,0 +1,38 @@
+name: kampus-peduli-ci
+services:
+  jenkins:
+    build: .
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - ci-net
+  webhook:
+    image: python:3.12-slim
+    command: ["python", "/app/webhook.py"]
+    environment:
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+    ports:
+      - "127.0.0.1:8082:80"
+    volumes:
+      - ./webhook.py:/app/webhook.py:ro
+    depends_on:
+      - jenkins
+    networks:
+      - ci-net
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    command: ["tunnel", "--no-autoupdate", "--url", "http://webhook:80"]
+    depends_on:
+      - webhook
+    networks:
+      - ci-net
+networks:
+  ci-net:
+    driver: bridge
+volumes:
+  jenkins-home:

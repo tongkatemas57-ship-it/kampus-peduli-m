@@ -1,0 +1,52 @@
+name: kampus-peduli-m
+services:
+  backend:
+    build: ./backend
+    environment:
+      DB_PATH: /data/charity.sqlite3
+    expose:
+      - "5000"
+    volumes:
+      - social-charity-data:/data
+    networks:
+      - app-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  k6:
+    image: grafana/k6:1.5.0
+    profiles: ["test"]
+    networks:
+      - app-net
+    volumes:
+      - ./tests:/scripts:ro
+      - ./results:/results
+    environment:
+      BASE_URL: http://nginx
+    user: "${K6_UID:-0}:${K6_GID:-0}"
+networks:
+  app-net:
+    driver: bridge
+volumes:
+  social-charity-data:

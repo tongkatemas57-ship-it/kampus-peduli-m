@@ -222,3 +222,5 @@ Gunakan [panduan eksekusi dan storyboard](PANDUAN_PENGUMPULAN.md). Bukti wajib: 
 - k6 options dan summary: https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/
 - Jenkins GitHub plugin: https://plugins.jenkins.io/github/
 
+
+CI/CD webhook relay uses an ngrok HTTPS tunnel for local demonstrations.

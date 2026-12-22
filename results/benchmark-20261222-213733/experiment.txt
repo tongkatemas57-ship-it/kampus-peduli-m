@@ -1,0 +1,55 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261222213733
+Username: LAPTOP-81THPV61\nabil
+RunAs User: LAPTOP-81THPV61\nabil
+Configuration Name: 
+Machine: LAPTOP-81THPV61 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File scripts/benchmark.ps1 -Runs 3 -Replicas 3 -PeakVUs 50
+Process ID: 45436
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is results/benchmark-20261222-213733/experiment.txt
+
+
+
+
+
+Routing: ffee8cff955f
+
+
+=== replicas-1-run-1 | VU maksimum 50 ===
+
+=== replicas-1-run-2 | VU maksimum 50 ===
+
+=== replicas-1-run-3 | VU maksimum 50 ===
+
+
+Routing: 8c42d07f3e67, da7ad7c1097d, ffee8cff955f
+
+
+=== replicas-3-run-1 | VU maksimum 50 ===
+
+=== replicas-3-run-2 | VU maksimum 50 ===
+
+=== replicas-3-run-3 | VU maksimum 50 ===
+
+
+Replicas              RPS         P95 Error Checks Passed
+--------              ---         --- ----- ------ ------
+       1 632,875116540535 67,92879455     0    100      3
+       3 720,403732993895  48,4029496     0    100      3
+
+
+README dan results/benchmark-20261222-213733/benchmark.md diperbarui dengan data aktual.
+**********************
+Windows PowerShell transcript end
+End time: 20261222214533
+**********************

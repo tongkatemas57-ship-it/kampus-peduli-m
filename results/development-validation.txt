@@ -1,0 +1,18 @@
+Kampus Peduli - development validation (local Python, NOT Docker or k6)
+Date: 22 December 2026
+test_complete_crud (test_app.APITests.test_complete_crud) ... ok
+test_concurrent_expenses (test_app.APITests.test_concurrent_expenses) ... ok
+test_health_and_identity (test_app.APITests.test_health_and_identity) ... ok
+test_invalid_input (test_app.APITests.test_invalid_input) ... ok
+test_overspending_and_fund_isolation (test_app.APITests.test_overspending_and_fund_isolation) ... ok
+test_reinitialize_preserves_data (test_app.APITests.test_reinitialize_preserves_data) ... ok
+test_unknown_and_method (test_app.APITests.test_unknown_and_method) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.583s
+
+OK
+
+Cross-process integration: PASS - shared SQLite, concurrent expenses returned 201 and 400; balance persisted after killing/restarting Python processes.
+Static validation: Python compile PASS; frontend and k6 JS syntax PASS; Compose YAML parsed.
+NOT VERIFIED in this workspace: live Docker Compose, Nginx upstream/DNS, k6 metrics, Jenkins pipeline, webhook, real browser UI, user laptop.

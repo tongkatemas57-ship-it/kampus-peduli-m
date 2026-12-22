@@ -1,0 +1,29 @@
+{
+    "funds":  [
+                  {
+                      "id":  1,
+                      "name":  "Bantuan Pangan",
+                      "donated":  1750000,
+                      "spent":  650000,
+                      "balance":  1100000
+                  },
+                  {
+                      "id":  2,
+                      "name":  "Pendidikan",
+                      "donated":  600000,
+                      "spent":  200000,
+                      "balance":  400000
+                  },
+                  {
+                      "id":  3,
+                      "name":  "Darurat \u0026 Kesehatan",
+                      "donated":  800000,
+                      "spent":  0,
+                      "balance":  800000
+                  }
+              ],
+    "donated":  3150000,
+    "spent":  850000,
+    "balance":  2300000,
+    "served_by_container_id":  "ffee8cff955f"
+}
